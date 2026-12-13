@@ -94,7 +94,18 @@ def evaluate_recursively(a, x):
         evaluate_recursively([3, 4], 2)           returns 11    (3 + 4*2)
         evaluate_recursively([2, 5, 3, 1, 4], 2)  returns 96
     """
-    pass   # TODO
+    # base case
+    if len(a) == 1:
+        return a[0]
+    
+    even_coeffs = a[0::2]
+    odd_coeffs = a[1::2]
+
+    x_squared = x * x
+    even_value = evaluate_recursively(even_coeffs, x_squared)
+    odd_value = evaluate_recursively(odd_coeffs, x_squared)
+    # factor the x back in
+    return even_value + x * odd_value
 
 # ---------------------------------------------------------------------------
 # Do not change anything below this line.
