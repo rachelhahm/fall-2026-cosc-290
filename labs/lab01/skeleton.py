@@ -44,6 +44,20 @@ def read_test_cases(path: str) -> list[TestCase]:
 
     return test_cases
 
+def fast_mod(x: int, y: int, m: int):
+    r: int = 1
+    x= (x%m)
+    while y>0:
+        if (y%2)==1:
+            r= (r*x)%m
+        x= (x*x)%m
+        y= y//2
+    return r
+
+def get_shared_key(g: int, n: int, a: int, b: int):
+    A = fast_mod(g, a, n)
+    return fast_mod(A, b, n)
+
 def main() -> None:
     if len(sys.argv) != 2:
         print(f"Usage: python3 {sys.argv[0]} <data_filename.txt>")
@@ -66,6 +80,12 @@ def main() -> None:
         print(f"  a   = {tc.a}")
         print(f"  b   = {tc.b}")
         print(f"  key = {tc.key}")
+        result = get_shared_key(tc.g, tc.n, tc.a, tc.b)
+        print(f"  computed = {result}")
+        if result == tc.key:
+            print("  PASS")
+        else:
+            print("  FAIL")
         print()
 
 main()
