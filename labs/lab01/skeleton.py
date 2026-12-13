@@ -83,9 +83,9 @@ def main() -> None:
         result = get_shared_key(tc.g, tc.n, tc.a, tc.b)
         print(f"  computed = {result}")
         if result == tc.key:
-            print("  PASS")
+            print("pass")
         else:
-            print("  FAIL")
+            print("fail")
         print()
 
 main()
