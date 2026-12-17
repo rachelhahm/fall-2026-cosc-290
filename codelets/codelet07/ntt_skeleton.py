@@ -9,6 +9,7 @@ Usage:
 import argparse
 import sys
 from pathlib import Path
+from tkinter.filedialog import test
 
 # ---------------------------------------------------------------------------
 # Some helper functions that you should not need to change:
@@ -109,13 +110,27 @@ def evaluate_at_roots(a, w, p):
 # ---------------------------------------------------------------------------
 
 def choose_prime(n, limit):
-    pass
+    k = 1
+    while True:
+        p = k*n +1
+        if p>limit and is_prime(p): 
+            return p #first prime of k*n+1 that's bigger than limit
+        k += 1
 
 def root_of_unity(n, p):
-    pass
+    t = 2
+    while pow(t, (p-1)//2, p) != p-1:
+        t +=1
+    #w = t^((p-1)/n) mod p is nth root of unity
+    return pow(t, (p-1)//n, p)
 
 def recover_coefficients(values, w, p):
-    pass
+    #FLT: so x^(p-2) is the inverse of x
+    n = len(values)
+    w_inv = pow(w, p-2, p)
+    n_inv = pow(n, p-2, p)
+    c = evaluate_at_roots(values, w_inv, p)
+    return [x*n_inv%p for x in c]
 
 def run_test(number, test):
     """ Run one test from the file and print what happened. True if it passed. """
@@ -127,14 +142,14 @@ def run_test(number, test):
     a, b = pad(a, n), pad(b, n)
 
     # Uncomment these as you progress:
-    # p = choose_prime(n, n * max(a) * max(b))
-    # w = root_of_unity(n, p)
-    # c = fast_cyclic_convolution(a, b, w, p)
-    # print(f"  c = {show(c)}")
-    # if trim(c) == trim(test["c"]):
-    #     print(f"  PASSED")
-    #     return True
-    # print(f"  FAILED: expected {show(test['c'])}")
+    p = choose_prime(n, n * max(a) * max(b))
+    w = root_of_unity(n, p)
+    c = fast_cyclic_convolution(a, b, w, p)
+    print(f"  c = {show(c)}")
+    if trim(c) == trim(test["c"]):
+        print(f"  PASSED")
+        return True
+    print(f"  FAILED: expected {show(test['c'])}")
     return False
 
 # ---------------------------------------------------------------------------
